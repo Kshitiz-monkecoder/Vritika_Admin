@@ -113,6 +113,11 @@ const subAdminNavMain = [
     icon: IconUserCheck,
   },
   {
+    title: "Sub Admin Commission",
+    url: "/sub-admin-comission",
+    icon: IconCoins,
+  },
+  {
     title: "Salesperson Commission",
     url: "/salesperson-comission",
     icon: IconCoins,
