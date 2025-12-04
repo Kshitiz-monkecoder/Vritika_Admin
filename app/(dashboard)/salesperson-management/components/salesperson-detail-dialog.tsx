@@ -228,6 +228,44 @@ export function SalespersonDetailDialog({ open, onClose, salesperson }: Salesper
                             )}
                         </div>
                     </section>
+
+                    {/* ---------- Created By Information ---------- */}
+                    {salesperson.createdByData && (
+                        <section className="rounded-xl border border-border/50 dark:border-border/60 bg-card/30 dark:bg-card/50 p-6 space-y-6 shadow-sm">
+                            <h2 className="text-lg font-medium text-foreground/80 tracking-tight">
+                                Created By
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <Label className="mb-2">Name</Label>
+                                    <div className="p-3 bg-muted/50 rounded-md border border-border/30 text-sm">
+                                        {salesperson.createdByData.name}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <Label className="mb-2">Email</Label>
+                                    <div className="p-3 bg-muted/50 rounded-md border border-border/30 text-sm">
+                                        {salesperson.createdByData.email}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <Label className="mb-2">Admin Type</Label>
+                                    <div className="p-3 bg-muted/50 rounded-md border border-border/30 text-sm">
+                                        {salesperson.createdByData.adminType}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <Label className="mb-2">Level</Label>
+                                    <div className="p-3 bg-muted/50 rounded-md border border-border/30 text-sm">
+                                        {salesperson.createdByData.level}
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    )}
                 </div>
             </SheetContent>
         </Sheet>

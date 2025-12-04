@@ -17,6 +17,14 @@ export interface Salesperson {
     status: "Active" | "Inactive"
     createdAt?: string
     updatedAt?: string
+    createdByData?: {
+        _id: string
+        name: string
+        email: string
+        adminType: string
+        code: string
+        level: number
+    }
 }
 
 export interface CreateSalespersonRequest {
