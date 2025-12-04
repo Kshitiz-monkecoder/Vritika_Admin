@@ -12,6 +12,7 @@ const getPageTitle = (pathname: string): string => {
     '/product-management': 'Product Management',
     '/coupon-management': 'Coupon Management',
     '/order-management': 'Order Management',
+    '/payment-management': 'Payment Management',
     '/salesperson-management': 'Salesperson Management',
     '/sub-admin-management': 'Sub Admin Management',
     '/salesperson-comission': 'Salesperson Commission',

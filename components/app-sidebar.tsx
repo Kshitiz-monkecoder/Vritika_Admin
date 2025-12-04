@@ -12,6 +12,7 @@ import {
   IconTicket,
   IconShoppingCart,
   IconBook,
+  IconCreditCard,
 } from "@tabler/icons-react"
 import { useUserStore } from "@/store/userStore"
 
@@ -74,6 +75,11 @@ const adminNavMain = [
     icon: IconShoppingCart,
   },
   {
+    title: "Payment Management",
+    url: "/payment-management",
+    icon: IconCreditCard,
+  },
+  {
     title: "Coupon Management",
     url: "/coupon-management",
     icon: IconTicket,
@@ -111,6 +117,11 @@ const subAdminNavMain = [
     title: "Salesperson Management",
     url: "/salesperson-management",
     icon: IconUserCheck,
+  },
+  {
+    title: "Payment Management",
+    url: "/payment-management",
+    icon: IconCreditCard,
   },
   {
     title: "Sub Admin Commission",
