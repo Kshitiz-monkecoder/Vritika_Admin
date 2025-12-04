@@ -16,7 +16,7 @@ import { Order } from "@/types/order"
 import { getOrderById } from "@/services/order"
 import { useToast } from "@/hooks/use-toast"
 import { Skeleton } from "@/components/ui/skeleton"
-import { CalendarDays, MapPin, Phone, Mail, User, Package, Zap, X } from "lucide-react"
+import { CalendarDays, MapPin, Phone, Mail, User, Package, Zap, X, CreditCard, IndianRupee } from "lucide-react"
 
 interface OrderDetailSheetProps {
     orderId: string | null
@@ -370,6 +370,117 @@ export function OrderDetailSheet({ orderId, isOpen, onClose }: OrderDetailSheetP
                                 </div>
                             </CardContent>
                         </Card>
+
+                        {/* Payment Transactions */}
+                        {order.paymentTransaction && order.paymentTransaction.length > 0 && (
+                            <Card>
+                                <CardHeader className="pb-4">
+                                    <CardTitle className="flex items-center gap-3 text-lg">
+                                        <div className="p-2 bg-orange-500/10 rounded-lg">
+                                            <CreditCard className="h-5 w-5 text-orange-600" />
+                                        </div>
+                                        Payment Transactions ({order.paymentTransaction.length})
+                                    </CardTitle>
+                                    <CardDescription>
+                                        Payment history and transaction details for this order
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="space-y-4">
+                                        {order.paymentTransaction.map((transaction, index) => (
+                                            <Card key={transaction._id} className="bg-muted/30 border-dashed">
+                                                <CardContent className="pt-4">
+                                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Transaction ID</p>
+                                                            <p className="font-mono text-xs bg-muted px-2 py-1 rounded inline-block break-all">
+                                                                {transaction.transactionId}
+                                                            </p>
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Amount</p>
+                                                            <p className="text-lg font-semibold flex items-center gap-1">
+                                                                <IndianRupee className="h-4 w-4" />
+                                                                {transaction.amount.toLocaleString()}
+                                                            </p>
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Payment Status</p>
+                                                            <Badge
+                                                                variant={
+                                                                    transaction.paymentStatus === "SUCCESS"
+                                                                        ? "default"
+                                                                        : transaction.paymentStatus === "PENDING"
+                                                                            ? "secondary"
+                                                                            : "destructive"
+                                                                }
+                                                                className="capitalize"
+                                                            >
+                                                                {transaction.paymentStatus}
+                                                            </Badge>
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Payment Method</p>
+                                                            <Badge variant="outline">{transaction.paymentMethod}</Badge>
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Payment Type</p>
+                                                            <p className="text-sm capitalize">
+                                                                {transaction.paymentType} {transaction.percentage > 0 && `(${transaction.percentage}%)`}
+                                                            </p>
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Initiated At</p>
+                                                            <p className="text-sm">{formatDate(transaction.initiatedAt)}</p>
+                                                        </div>
+                                                        {transaction.phoneNumber && (
+                                                            <div className="space-y-1">
+                                                                <p className="text-xs font-medium text-muted-foreground">Phone Number</p>
+                                                                <div className="flex items-center gap-2">
+                                                                    <Phone className="h-3 w-3 text-muted-foreground" />
+                                                                    <span className="text-sm">{transaction.phoneNumber}</span>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Order Status</p>
+                                                            <Badge variant="secondary" className="capitalize">
+                                                                {transaction.orderStatus}
+                                                            </Badge>
+                                                        </div>
+                                                        <div className="space-y-1">
+                                                            <p className="text-xs font-medium text-muted-foreground">Currency</p>
+                                                            <p className="text-sm font-mono">{transaction.currency}</p>
+                                                        </div>
+                                                    </div>
+
+                                                    {transaction.phonePeResponse && (
+                                                        <>
+                                                            <Separator className="my-4" />
+                                                            <div className="space-y-3">
+                                                                <h4 className="font-medium text-sm text-muted-foreground">PhonePe Response</h4>
+                                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                                                    <div className="space-y-1">
+                                                                        <p className="text-xs font-medium text-muted-foreground">Response Code</p>
+                                                                        <p className="text-sm font-mono bg-muted px-2 py-1 rounded inline-block">
+                                                                            {transaction.phonePeResponse.responseCode}
+                                                                        </p>
+                                                                    </div>
+                                                                    <div className="space-y-1">
+                                                                        <p className="text-xs font-medium text-muted-foreground">Response Message</p>
+                                                                        <p className="text-sm">{transaction.phonePeResponse.responseMessage}</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </>
+                                                    )}
+                                                </CardContent>
+                                            </Card>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        )}
 
                         {/* Close Button */}
                         <div className="flex justify-end pt-6 pb-4 border-t mt-6">

@@ -92,6 +92,34 @@ export interface OrderProduct {
     deception?: string
 }
 
+export interface PaymentTransaction {
+    _id: string
+    orderId: string
+    salesPersonId: string
+    customerId: string
+    adminId: string
+    rootAdminId: string
+    amount: number
+    currency: string
+    transactionId: string
+    merchantTransactionId: string
+    phoneNumber: string
+    paymentStatus: "PENDING" | "SUCCESS" | "FAILED"
+    paymentMethod: string
+    orderStatus: string
+    initiatedAt: string
+    paymentType: string
+    percentage: number
+    createdAt: string
+    updatedAt: string
+    __v: number
+    phonePeResponse?: {
+        redirectUrl: string
+        responseCode: string
+        responseMessage: string
+    }
+}
+
 export interface Order {
     _id: string
     salesPersonId: string
@@ -104,8 +132,11 @@ export interface Order {
     createdAt: string
     updatedAt: string
     status: string
+    orderId?: string
+    paymentTransactionId?: string | null
     customer: Customer
     sitesurveys: SiteSurvey
+    paymentTransaction?: PaymentTransaction[]
 }
 
 export interface OrdersResponse {
