@@ -20,6 +20,24 @@ export interface Admin {
     updatedAt?: string
 }
 
+export interface AdminProfile extends Admin {
+    wallet: number
+    holdingWallet: number
+    userType: "Admin" | "SuperAdmin" | "SubAdmin"
+    code: string
+    image?: string
+    createdBy: string | null
+    level: number
+    isDeleted: boolean
+    __v?: number
+}
+
+export interface AdminProfileResponse {
+    status: boolean
+    data: AdminProfile
+    message: string
+}
+
 export interface CreateAdminRequest {
     name: string
     phone: string

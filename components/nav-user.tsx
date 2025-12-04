@@ -1,12 +1,15 @@
 "use client"
 
+import { useState } from "react"
 import {
   IconDotsVertical,
   IconLogout,
   IconNotification,
+  IconUser,
 } from "@tabler/icons-react"
 
 import { useUserStore } from "@/store/userStore"
+import { UserProfile } from "@/components/UserProfile"
 
 import {
   Avatar,
@@ -40,82 +43,100 @@ export function NavUser({
   }
 }) {
   const { isMobile } = useSidebar()
-  const { logout } = useUserStore()
+  const { logout, userData } = useUserStore()
+  const [isProfileOpen, setIsProfileOpen] = useState(false)
 
   const handleLogout = async () => {
     await logout()
     window.location.href = "/login"
   }
 
+  const handleViewProfile = () => {
+    setIsProfileOpen(true)
+  }
+
+  // Show profile option only for Admin and SubAdmin
+  const showProfile = userData?.userType === "Admin" || userData?.userType === "SubAdmin"
+
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent hover:bg-sidebar-accent/60 transition-colors rounded-lg p-3"
-            >
-              <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg text-xs font-semibold bg-sidebar-primary text-sidebar-primary-foreground">
-                  {user.name.split(' ').map(n => n[0]).join('').toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium text-sidebar-foreground">{user.name}</span>
-                <span className="text-sidebar-foreground/70 truncate text-xs">
-                  {user.email}
-                </span>
-                {user.role && (
-                  <span className="truncate text-xs font-medium text-sidebar-primary">
-                    {user.role}
-                  </span>
-                )}
-              </div>
-              <IconDotsVertical className="ml-auto size-4 text-sidebar-foreground/70" />
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
-            align="end"
-            sideOffset={4}
-          >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+    <>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <SidebarMenuButton
+                size="lg"
+                className="data-[state=open]:bg-sidebar-accent hover:bg-sidebar-accent/60 transition-colors rounded-lg p-3"
+              >
                 <Avatar className="h-8 w-8 rounded-lg">
                   <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg text-xs font-semibold bg-sidebar-primary text-sidebar-primary-foreground">
+                    {user.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                  </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="text-muted-foreground truncate text-xs">
+                  <span className="truncate font-medium text-sidebar-foreground">{user.name}</span>
+                  <span className="text-sidebar-foreground/70 truncate text-xs">
                     {user.email}
                   </span>
                   {user.role && (
-                    <span className="truncate text-xs font-medium text-primary">
+                    <span className="truncate text-xs font-medium text-sidebar-primary">
                       {user.role}
                     </span>
                   )}
                 </div>
-              </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <IconNotification />
-                Notifications
+                <IconDotsVertical className="ml-auto size-4 text-sidebar-foreground/70" />
+              </SidebarMenuButton>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+              side={isMobile ? "bottom" : "right"}
+              align="end"
+              sideOffset={4}
+            >
+              <DropdownMenuLabel className="p-0 font-normal">
+                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                  <Avatar className="h-8 w-8 rounded-lg">
+                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  </Avatar>
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-medium">{user.name}</span>
+                    <span className="text-muted-foreground truncate text-xs">
+                      {user.email}
+                    </span>
+                    {user.role && (
+                      <span className="truncate text-xs font-medium text-primary">
+                        {user.role}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                {showProfile && (
+                  <DropdownMenuItem onClick={handleViewProfile}>
+                    <IconUser />
+                    View Profile
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem>
+                  <IconNotification />
+                  Notifications
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleLogout}>
+                <IconLogout />
+                Log out
               </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout}>
-              <IconLogout />
-              Log out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenuItem>
+      </SidebarMenu>
+
+      {showProfile && <UserProfile open={isProfileOpen} onClose={() => setIsProfileOpen(false)} />}
+    </>
   )
 }

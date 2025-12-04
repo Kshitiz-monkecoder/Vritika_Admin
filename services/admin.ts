@@ -1,7 +1,27 @@
-import { Admin, CreateAdminRequest, UpdateAdminRequest, PaginatedAdminsResponse, AdminPaginationParams } from '@/types/admin'
+import { Admin, CreateAdminRequest, UpdateAdminRequest, PaginatedAdminsResponse, AdminPaginationParams, AdminProfileResponse } from '@/types/admin'
 import { getAuthHeaders } from '@/lib/auth'
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
+
+// Get current admin profile
+export async function getAdminProfile(): Promise<AdminProfileResponse> {
+    try {
+        const response = await fetch(`${API_BASE_URL}/admin/profile`, {
+            method: 'GET',
+            headers: getAuthHeaders(),
+        })
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch admin profile: ${response.statusText}`)
+        }
+
+        const data = await response.json()
+        return data
+    } catch (error) {
+        console.error('Error fetching admin profile:', error)
+        throw error
+    }
+}
 
 // Get admins with pagination
 export async function getAdminsPaginated(params?: AdminPaginationParams): Promise<PaginatedAdminsResponse> {
