@@ -13,6 +13,7 @@ import {
   IconShoppingCart,
   IconBook,
   IconCreditCard,
+  IconClipboardList,
 } from "@tabler/icons-react"
 import { useUserStore } from "@/store/userStore"
 
@@ -68,6 +69,11 @@ const adminNavMain = [
     title: "Salesperson Management",
     url: "/salesperson-management",
     icon: IconUserCheck,
+  },
+  {
+    title: "Lead Management",
+    url: "/lead-management",
+    icon: IconClipboardList,
   },
   {
     title: "Order Management",
