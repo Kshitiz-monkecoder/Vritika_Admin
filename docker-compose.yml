@@ -5,6 +5,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_BASE_URL=https://api.sparklingmindstechnologies.com/api/v1
     container_name: vritika-admin
     ports:
       - "3000:3000"
